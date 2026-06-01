@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package telemetry;
+
+option go_package = "monitor-server/internal/telemetry/pb";
+
+service TelemetryService {
+  rpc StreamTelemetry(stream TelemetryData) returns (TelemetryResponse);
+}
+
+message TelemetryData {
+  string device_token = 1;
+  float cpu_usage = 2;
+  float ram_usage = 3;
+  int64 timestamp = 4;
+}
+
+message TelemetryResponse {
+  bool success = 1;
+  string message = 2;
+}
