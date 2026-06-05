@@ -19,94 +19,95 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	TelemetryService_StreamTelemetry_FullMethodName = "/telemetry.TelemetryService/StreamTelemetry"
+	SecurityService_StreamSecurity_FullMethodName = "/telemetry.SecurityService/StreamSecurity"
 )
 
-// TelemetryServiceClient is the client API for TelemetryService service.
+// SecurityServiceClient is the client API for SecurityService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type TelemetryServiceClient interface {
-	StreamTelemetry(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[TelemetryData, TelemetryResponse], error)
+type SecurityServiceClient interface {
+	StreamSecurity(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AgentMessage, ServerCommand], error)
 }
 
-type telemetryServiceClient struct {
+type securityServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewTelemetryServiceClient(cc grpc.ClientConnInterface) TelemetryServiceClient {
-	return &telemetryServiceClient{cc}
+func NewSecurityServiceClient(cc grpc.ClientConnInterface) SecurityServiceClient {
+	return &securityServiceClient{cc}
 }
 
-func (c *telemetryServiceClient) StreamTelemetry(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[TelemetryData, TelemetryResponse], error) {
+func (c *securityServiceClient) StreamSecurity(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AgentMessage, ServerCommand], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &TelemetryService_ServiceDesc.Streams[0], TelemetryService_StreamTelemetry_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &SecurityService_ServiceDesc.Streams[0], SecurityService_StreamSecurity_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
-	x := &grpc.GenericClientStream[TelemetryData, TelemetryResponse]{ClientStream: stream}
+	x := &grpc.GenericClientStream[AgentMessage, ServerCommand]{ClientStream: stream}
 	return x, nil
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type TelemetryService_StreamTelemetryClient = grpc.ClientStreamingClient[TelemetryData, TelemetryResponse]
+type SecurityService_StreamSecurityClient = grpc.BidiStreamingClient[AgentMessage, ServerCommand]
 
-// TelemetryServiceServer is the server API for TelemetryService service.
-// All implementations must embed UnimplementedTelemetryServiceServer
+// SecurityServiceServer is the server API for SecurityService service.
+// All implementations must embed UnimplementedSecurityServiceServer
 // for forward compatibility.
-type TelemetryServiceServer interface {
-	StreamTelemetry(grpc.ClientStreamingServer[TelemetryData, TelemetryResponse]) error
-	mustEmbedUnimplementedTelemetryServiceServer()
+type SecurityServiceServer interface {
+	StreamSecurity(grpc.BidiStreamingServer[AgentMessage, ServerCommand]) error
+	mustEmbedUnimplementedSecurityServiceServer()
 }
 
-// UnimplementedTelemetryServiceServer must be embedded to have
+// UnimplementedSecurityServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedTelemetryServiceServer struct{}
+type UnimplementedSecurityServiceServer struct{}
 
-func (UnimplementedTelemetryServiceServer) StreamTelemetry(grpc.ClientStreamingServer[TelemetryData, TelemetryResponse]) error {
-	return status.Error(codes.Unimplemented, "method StreamTelemetry not implemented")
+func (UnimplementedSecurityServiceServer) StreamSecurity(grpc.BidiStreamingServer[AgentMessage, ServerCommand]) error {
+	return status.Error(codes.Unimplemented, "method StreamSecurity not implemented")
 }
-func (UnimplementedTelemetryServiceServer) mustEmbedUnimplementedTelemetryServiceServer() {}
-func (UnimplementedTelemetryServiceServer) testEmbeddedByValue()                          {}
+func (UnimplementedSecurityServiceServer) mustEmbedUnimplementedSecurityServiceServer() {}
+func (UnimplementedSecurityServiceServer) testEmbeddedByValue()                         {}
 
-// UnsafeTelemetryServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to TelemetryServiceServer will
+// UnsafeSecurityServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SecurityServiceServer will
 // result in compilation errors.
-type UnsafeTelemetryServiceServer interface {
-	mustEmbedUnimplementedTelemetryServiceServer()
+type UnsafeSecurityServiceServer interface {
+	mustEmbedUnimplementedSecurityServiceServer()
 }
 
-func RegisterTelemetryServiceServer(s grpc.ServiceRegistrar, srv TelemetryServiceServer) {
-	// If the following call panics, it indicates UnimplementedTelemetryServiceServer was
+func RegisterSecurityServiceServer(s grpc.ServiceRegistrar, srv SecurityServiceServer) {
+	// If the following call panics, it indicates UnimplementedSecurityServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&TelemetryService_ServiceDesc, srv)
+	s.RegisterService(&SecurityService_ServiceDesc, srv)
 }
 
-func _TelemetryService_StreamTelemetry_Handler(srv interface{}, stream grpc.ServerStream) error {
-	return srv.(TelemetryServiceServer).StreamTelemetry(&grpc.GenericServerStream[TelemetryData, TelemetryResponse]{ServerStream: stream})
+func _SecurityService_StreamSecurity_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(SecurityServiceServer).StreamSecurity(&grpc.GenericServerStream[AgentMessage, ServerCommand]{ServerStream: stream})
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type TelemetryService_StreamTelemetryServer = grpc.ClientStreamingServer[TelemetryData, TelemetryResponse]
+type SecurityService_StreamSecurityServer = grpc.BidiStreamingServer[AgentMessage, ServerCommand]
 
-// TelemetryService_ServiceDesc is the grpc.ServiceDesc for TelemetryService service.
+// SecurityService_ServiceDesc is the grpc.ServiceDesc for SecurityService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var TelemetryService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "telemetry.TelemetryService",
-	HandlerType: (*TelemetryServiceServer)(nil),
+var SecurityService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "telemetry.SecurityService",
+	HandlerType: (*SecurityServiceServer)(nil),
 	Methods:     []grpc.MethodDesc{},
 	Streams: []grpc.StreamDesc{
 		{
-			StreamName:    "StreamTelemetry",
-			Handler:       _TelemetryService_StreamTelemetry_Handler,
+			StreamName:    "StreamSecurity",
+			Handler:       _SecurityService_StreamSecurity_Handler,
+			ServerStreams: true,
 			ClientStreams: true,
 		},
 	},

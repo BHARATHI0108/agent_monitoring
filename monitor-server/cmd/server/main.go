@@ -40,17 +40,17 @@ func main() {
 
 	grpcServer := grpc.NewServer()
 	telemetryGrpc := telemetry.NewGrpcServer(db, hub)
-	pb.RegisterTelemetryServiceServer(grpcServer, telemetryGrpc)
+	pb.RegisterSecurityServiceServer(grpcServer, telemetryGrpc)
 
 	go func() {
-		log.Println("gRPC Telemetry Server is running on port :50051")
+		log.Println("gRPC Security Enforcement Server is running on port :50051")
 		if err := grpcServer.Serve(grpcListener); err != nil {
 			log.Printf("gRPC server error: %v", err)
 		}
 	}()
 
 	// 4. Start HTTP REST & WebSocket Server
-	mux := routes.SetupRoutes(db, hub)
+	mux := routes.SetupRoutes(db, hub, telemetryGrpc)
 	httpServer := &http.Server{
 		Addr:    ":8082",
 		Handler: mux,

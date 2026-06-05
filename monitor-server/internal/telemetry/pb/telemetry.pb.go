@@ -21,30 +21,33 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type TelemetryData struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DeviceToken   string                 `protobuf:"bytes,1,opt,name=device_token,json=deviceToken,proto3" json:"device_token,omitempty"`
-	CpuUsage      float32                `protobuf:"fixed32,2,opt,name=cpu_usage,json=cpuUsage,proto3" json:"cpu_usage,omitempty"`
-	RamUsage      float32                `protobuf:"fixed32,3,opt,name=ram_usage,json=ramUsage,proto3" json:"ram_usage,omitempty"`
-	Timestamp     int64                  `protobuf:"varint,4,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+type AgentMessage struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Payload:
+	//
+	//	*AgentMessage_Heartbeat
+	//	*AgentMessage_UsbEvent
+	//	*AgentMessage_ProcessAlert
+	//	*AgentMessage_Response
+	Payload       isAgentMessage_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TelemetryData) Reset() {
-	*x = TelemetryData{}
+func (x *AgentMessage) Reset() {
+	*x = AgentMessage{}
 	mi := &file_telemetry_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TelemetryData) String() string {
+func (x *AgentMessage) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TelemetryData) ProtoMessage() {}
+func (*AgentMessage) ProtoMessage() {}
 
-func (x *TelemetryData) ProtoReflect() protoreflect.Message {
+func (x *AgentMessage) ProtoReflect() protoreflect.Message {
 	mi := &file_telemetry_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -56,62 +59,185 @@ func (x *TelemetryData) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TelemetryData.ProtoReflect.Descriptor instead.
-func (*TelemetryData) Descriptor() ([]byte, []int) {
+// Deprecated: Use AgentMessage.ProtoReflect.Descriptor instead.
+func (*AgentMessage) Descriptor() ([]byte, []int) {
 	return file_telemetry_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *TelemetryData) GetDeviceToken() string {
+func (x *AgentMessage) GetPayload() isAgentMessage_Payload {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *AgentMessage) GetHeartbeat() *Heartbeat {
+	if x != nil {
+		if x, ok := x.Payload.(*AgentMessage_Heartbeat); ok {
+			return x.Heartbeat
+		}
+	}
+	return nil
+}
+
+func (x *AgentMessage) GetUsbEvent() *USBEvent {
+	if x != nil {
+		if x, ok := x.Payload.(*AgentMessage_UsbEvent); ok {
+			return x.UsbEvent
+		}
+	}
+	return nil
+}
+
+func (x *AgentMessage) GetProcessAlert() *ProcessAlert {
+	if x != nil {
+		if x, ok := x.Payload.(*AgentMessage_ProcessAlert); ok {
+			return x.ProcessAlert
+		}
+	}
+	return nil
+}
+
+func (x *AgentMessage) GetResponse() *CommandResponse {
+	if x != nil {
+		if x, ok := x.Payload.(*AgentMessage_Response); ok {
+			return x.Response
+		}
+	}
+	return nil
+}
+
+type isAgentMessage_Payload interface {
+	isAgentMessage_Payload()
+}
+
+type AgentMessage_Heartbeat struct {
+	Heartbeat *Heartbeat `protobuf:"bytes,1,opt,name=heartbeat,proto3,oneof"`
+}
+
+type AgentMessage_UsbEvent struct {
+	UsbEvent *USBEvent `protobuf:"bytes,2,opt,name=usb_event,json=usbEvent,proto3,oneof"`
+}
+
+type AgentMessage_ProcessAlert struct {
+	ProcessAlert *ProcessAlert `protobuf:"bytes,3,opt,name=process_alert,json=processAlert,proto3,oneof"`
+}
+
+type AgentMessage_Response struct {
+	Response *CommandResponse `protobuf:"bytes,4,opt,name=response,proto3,oneof"`
+}
+
+func (*AgentMessage_Heartbeat) isAgentMessage_Payload() {}
+
+func (*AgentMessage_UsbEvent) isAgentMessage_Payload() {}
+
+func (*AgentMessage_ProcessAlert) isAgentMessage_Payload() {}
+
+func (*AgentMessage_Response) isAgentMessage_Payload() {}
+
+type Heartbeat struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	DeviceToken     string                 `protobuf:"bytes,1,opt,name=device_token,json=deviceToken,proto3" json:"device_token,omitempty"`
+	CpuUsage        float32                `protobuf:"fixed32,2,opt,name=cpu_usage,json=cpuUsage,proto3" json:"cpu_usage,omitempty"`
+	RamUsage        float32                `protobuf:"fixed32,3,opt,name=ram_usage,json=ramUsage,proto3" json:"ram_usage,omitempty"`
+	FirewallEnabled bool                   `protobuf:"varint,4,opt,name=firewall_enabled,json=firewallEnabled,proto3" json:"firewall_enabled,omitempty"`
+	Timestamp       int64                  `protobuf:"varint,5,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Heartbeat) Reset() {
+	*x = Heartbeat{}
+	mi := &file_telemetry_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Heartbeat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Heartbeat) ProtoMessage() {}
+
+func (x *Heartbeat) ProtoReflect() protoreflect.Message {
+	mi := &file_telemetry_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Heartbeat.ProtoReflect.Descriptor instead.
+func (*Heartbeat) Descriptor() ([]byte, []int) {
+	return file_telemetry_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Heartbeat) GetDeviceToken() string {
 	if x != nil {
 		return x.DeviceToken
 	}
 	return ""
 }
 
-func (x *TelemetryData) GetCpuUsage() float32 {
+func (x *Heartbeat) GetCpuUsage() float32 {
 	if x != nil {
 		return x.CpuUsage
 	}
 	return 0
 }
 
-func (x *TelemetryData) GetRamUsage() float32 {
+func (x *Heartbeat) GetRamUsage() float32 {
 	if x != nil {
 		return x.RamUsage
 	}
 	return 0
 }
 
-func (x *TelemetryData) GetTimestamp() int64 {
+func (x *Heartbeat) GetFirewallEnabled() bool {
+	if x != nil {
+		return x.FirewallEnabled
+	}
+	return false
+}
+
+func (x *Heartbeat) GetTimestamp() int64 {
 	if x != nil {
 		return x.Timestamp
 	}
 	return 0
 }
 
-type TelemetryResponse struct {
+type USBEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	DeviceToken   string                 `protobuf:"bytes,1,opt,name=device_token,json=deviceToken,proto3" json:"device_token,omitempty"`
+	EventType     string                 `protobuf:"bytes,2,opt,name=event_type,json=eventType,proto3" json:"event_type,omitempty"` // "INSERT" or "REMOVE"
+	DeviceName    string                 `protobuf:"bytes,3,opt,name=device_name,json=deviceName,proto3" json:"device_name,omitempty"`
+	SerialNumber  string                 `protobuf:"bytes,4,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
+	Username      string                 `protobuf:"bytes,5,opt,name=username,proto3" json:"username,omitempty"`
+	Timestamp     int64                  `protobuf:"varint,6,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TelemetryResponse) Reset() {
-	*x = TelemetryResponse{}
-	mi := &file_telemetry_proto_msgTypes[1]
+func (x *USBEvent) Reset() {
+	*x = USBEvent{}
+	mi := &file_telemetry_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TelemetryResponse) String() string {
+func (x *USBEvent) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TelemetryResponse) ProtoMessage() {}
+func (*USBEvent) ProtoMessage() {}
 
-func (x *TelemetryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_telemetry_proto_msgTypes[1]
+func (x *USBEvent) ProtoReflect() protoreflect.Message {
+	mi := &file_telemetry_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -122,21 +248,253 @@ func (x *TelemetryResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TelemetryResponse.ProtoReflect.Descriptor instead.
-func (*TelemetryResponse) Descriptor() ([]byte, []int) {
-	return file_telemetry_proto_rawDescGZIP(), []int{1}
+// Deprecated: Use USBEvent.ProtoReflect.Descriptor instead.
+func (*USBEvent) Descriptor() ([]byte, []int) {
+	return file_telemetry_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *TelemetryResponse) GetSuccess() bool {
+func (x *USBEvent) GetDeviceToken() string {
+	if x != nil {
+		return x.DeviceToken
+	}
+	return ""
+}
+
+func (x *USBEvent) GetEventType() string {
+	if x != nil {
+		return x.EventType
+	}
+	return ""
+}
+
+func (x *USBEvent) GetDeviceName() string {
+	if x != nil {
+		return x.DeviceName
+	}
+	return ""
+}
+
+func (x *USBEvent) GetSerialNumber() string {
+	if x != nil {
+		return x.SerialNumber
+	}
+	return ""
+}
+
+func (x *USBEvent) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *USBEvent) GetTimestamp() int64 {
+	if x != nil {
+		return x.Timestamp
+	}
+	return 0
+}
+
+type ProcessAlert struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DeviceToken   string                 `protobuf:"bytes,1,opt,name=device_token,json=deviceToken,proto3" json:"device_token,omitempty"`
+	Pid           int32                  `protobuf:"varint,2,opt,name=pid,proto3" json:"pid,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Path          string                 `protobuf:"bytes,4,opt,name=path,proto3" json:"path,omitempty"`
+	Username      string                 `protobuf:"bytes,5,opt,name=username,proto3" json:"username,omitempty"`
+	Timestamp     int64                  `protobuf:"varint,6,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProcessAlert) Reset() {
+	*x = ProcessAlert{}
+	mi := &file_telemetry_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProcessAlert) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProcessAlert) ProtoMessage() {}
+
+func (x *ProcessAlert) ProtoReflect() protoreflect.Message {
+	mi := &file_telemetry_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProcessAlert.ProtoReflect.Descriptor instead.
+func (*ProcessAlert) Descriptor() ([]byte, []int) {
+	return file_telemetry_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ProcessAlert) GetDeviceToken() string {
+	if x != nil {
+		return x.DeviceToken
+	}
+	return ""
+}
+
+func (x *ProcessAlert) GetPid() int32 {
+	if x != nil {
+		return x.Pid
+	}
+	return 0
+}
+
+func (x *ProcessAlert) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ProcessAlert) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ProcessAlert) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *ProcessAlert) GetTimestamp() int64 {
+	if x != nil {
+		return x.Timestamp
+	}
+	return 0
+}
+
+type CommandResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ActionId      string                 `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	Success       bool                   `protobuf:"varint,2,opt,name=success,proto3" json:"success,omitempty"`
+	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommandResponse) Reset() {
+	*x = CommandResponse{}
+	mi := &file_telemetry_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandResponse) ProtoMessage() {}
+
+func (x *CommandResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_telemetry_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandResponse.ProtoReflect.Descriptor instead.
+func (*CommandResponse) Descriptor() ([]byte, []int) {
+	return file_telemetry_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CommandResponse) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
+func (x *CommandResponse) GetSuccess() bool {
 	if x != nil {
 		return x.Success
 	}
 	return false
 }
 
-func (x *TelemetryResponse) GetMessage() string {
+func (x *CommandResponse) GetMessage() string {
 	if x != nil {
 		return x.Message
+	}
+	return ""
+}
+
+type ServerCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ActionId      string                 `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	CommandType   string                 `protobuf:"bytes,2,opt,name=command_type,json=commandType,proto3" json:"command_type,omitempty"` // "KILL_PROCESS", "ENABLE_FIREWALL", "UNINSTALL_SOFTWARE", "WARN"
+	TargetParam   string                 `protobuf:"bytes,3,opt,name=target_param,json=targetParam,proto3" json:"target_param,omitempty"` // PID, Service Name, or Application Name
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ServerCommand) Reset() {
+	*x = ServerCommand{}
+	mi := &file_telemetry_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ServerCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ServerCommand) ProtoMessage() {}
+
+func (x *ServerCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_telemetry_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ServerCommand.ProtoReflect.Descriptor instead.
+func (*ServerCommand) Descriptor() ([]byte, []int) {
+	return file_telemetry_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ServerCommand) GetActionId() string {
+	if x != nil {
+		return x.ActionId
+	}
+	return ""
+}
+
+func (x *ServerCommand) GetCommandType() string {
+	if x != nil {
+		return x.CommandType
+	}
+	return ""
+}
+
+func (x *ServerCommand) GetTargetParam() string {
+	if x != nil {
+		return x.TargetParam
 	}
 	return ""
 }
@@ -145,17 +503,45 @@ var File_telemetry_proto protoreflect.FileDescriptor
 
 const file_telemetry_proto_rawDesc = "" +
 	"\n" +
-	"\x0ftelemetry.proto\x12\ttelemetry\"\x8a\x01\n" +
-	"\rTelemetryData\x12!\n" +
+	"\x0ftelemetry.proto\x12\ttelemetry\"\xfd\x01\n" +
+	"\fAgentMessage\x124\n" +
+	"\theartbeat\x18\x01 \x01(\v2\x14.telemetry.HeartbeatH\x00R\theartbeat\x122\n" +
+	"\tusb_event\x18\x02 \x01(\v2\x13.telemetry.USBEventH\x00R\busbEvent\x12>\n" +
+	"\rprocess_alert\x18\x03 \x01(\v2\x17.telemetry.ProcessAlertH\x00R\fprocessAlert\x128\n" +
+	"\bresponse\x18\x04 \x01(\v2\x1a.telemetry.CommandResponseH\x00R\bresponseB\t\n" +
+	"\apayload\"\xb1\x01\n" +
+	"\tHeartbeat\x12!\n" +
 	"\fdevice_token\x18\x01 \x01(\tR\vdeviceToken\x12\x1b\n" +
 	"\tcpu_usage\x18\x02 \x01(\x02R\bcpuUsage\x12\x1b\n" +
-	"\tram_usage\x18\x03 \x01(\x02R\bramUsage\x12\x1c\n" +
-	"\ttimestamp\x18\x04 \x01(\x03R\ttimestamp\"G\n" +
-	"\x11TelemetryResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage2_\n" +
-	"\x10TelemetryService\x12K\n" +
-	"\x0fStreamTelemetry\x12\x18.telemetry.TelemetryData\x1a\x1c.telemetry.TelemetryResponse(\x01B&Z$monitor-server/internal/telemetry/pbb\x06proto3"
+	"\tram_usage\x18\x03 \x01(\x02R\bramUsage\x12)\n" +
+	"\x10firewall_enabled\x18\x04 \x01(\bR\x0ffirewallEnabled\x12\x1c\n" +
+	"\ttimestamp\x18\x05 \x01(\x03R\ttimestamp\"\xcc\x01\n" +
+	"\bUSBEvent\x12!\n" +
+	"\fdevice_token\x18\x01 \x01(\tR\vdeviceToken\x12\x1d\n" +
+	"\n" +
+	"event_type\x18\x02 \x01(\tR\teventType\x12\x1f\n" +
+	"\vdevice_name\x18\x03 \x01(\tR\n" +
+	"deviceName\x12#\n" +
+	"\rserial_number\x18\x04 \x01(\tR\fserialNumber\x12\x1a\n" +
+	"\busername\x18\x05 \x01(\tR\busername\x12\x1c\n" +
+	"\ttimestamp\x18\x06 \x01(\x03R\ttimestamp\"\xa5\x01\n" +
+	"\fProcessAlert\x12!\n" +
+	"\fdevice_token\x18\x01 \x01(\tR\vdeviceToken\x12\x10\n" +
+	"\x03pid\x18\x02 \x01(\x05R\x03pid\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
+	"\x04path\x18\x04 \x01(\tR\x04path\x12\x1a\n" +
+	"\busername\x18\x05 \x01(\tR\busername\x12\x1c\n" +
+	"\ttimestamp\x18\x06 \x01(\x03R\ttimestamp\"b\n" +
+	"\x0fCommandResponse\x12\x1b\n" +
+	"\taction_id\x18\x01 \x01(\tR\bactionId\x12\x18\n" +
+	"\asuccess\x18\x02 \x01(\bR\asuccess\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\"r\n" +
+	"\rServerCommand\x12\x1b\n" +
+	"\taction_id\x18\x01 \x01(\tR\bactionId\x12!\n" +
+	"\fcommand_type\x18\x02 \x01(\tR\vcommandType\x12!\n" +
+	"\ftarget_param\x18\x03 \x01(\tR\vtargetParam2Z\n" +
+	"\x0fSecurityService\x12G\n" +
+	"\x0eStreamSecurity\x12\x17.telemetry.AgentMessage\x1a\x18.telemetry.ServerCommand(\x010\x01B&Z$monitor-server/internal/telemetry/pbb\x06proto3"
 
 var (
 	file_telemetry_proto_rawDescOnce sync.Once
@@ -169,19 +555,27 @@ func file_telemetry_proto_rawDescGZIP() []byte {
 	return file_telemetry_proto_rawDescData
 }
 
-var file_telemetry_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_telemetry_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_telemetry_proto_goTypes = []any{
-	(*TelemetryData)(nil),     // 0: telemetry.TelemetryData
-	(*TelemetryResponse)(nil), // 1: telemetry.TelemetryResponse
+	(*AgentMessage)(nil),    // 0: telemetry.AgentMessage
+	(*Heartbeat)(nil),       // 1: telemetry.Heartbeat
+	(*USBEvent)(nil),        // 2: telemetry.USBEvent
+	(*ProcessAlert)(nil),    // 3: telemetry.ProcessAlert
+	(*CommandResponse)(nil), // 4: telemetry.CommandResponse
+	(*ServerCommand)(nil),   // 5: telemetry.ServerCommand
 }
 var file_telemetry_proto_depIdxs = []int32{
-	0, // 0: telemetry.TelemetryService.StreamTelemetry:input_type -> telemetry.TelemetryData
-	1, // 1: telemetry.TelemetryService.StreamTelemetry:output_type -> telemetry.TelemetryResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: telemetry.AgentMessage.heartbeat:type_name -> telemetry.Heartbeat
+	2, // 1: telemetry.AgentMessage.usb_event:type_name -> telemetry.USBEvent
+	3, // 2: telemetry.AgentMessage.process_alert:type_name -> telemetry.ProcessAlert
+	4, // 3: telemetry.AgentMessage.response:type_name -> telemetry.CommandResponse
+	0, // 4: telemetry.SecurityService.StreamSecurity:input_type -> telemetry.AgentMessage
+	5, // 5: telemetry.SecurityService.StreamSecurity:output_type -> telemetry.ServerCommand
+	5, // [5:6] is the sub-list for method output_type
+	4, // [4:5] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_telemetry_proto_init() }
@@ -189,13 +583,19 @@ func file_telemetry_proto_init() {
 	if File_telemetry_proto != nil {
 		return
 	}
+	file_telemetry_proto_msgTypes[0].OneofWrappers = []any{
+		(*AgentMessage_Heartbeat)(nil),
+		(*AgentMessage_UsbEvent)(nil),
+		(*AgentMessage_ProcessAlert)(nil),
+		(*AgentMessage_Response)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_telemetry_proto_rawDesc), len(file_telemetry_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
